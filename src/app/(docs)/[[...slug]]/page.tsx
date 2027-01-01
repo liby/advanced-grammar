@@ -41,15 +41,14 @@ export default async function Page(props: PageProps) {
   const page = source.getPage(params.slug)
   if (!page) notFound()
 
-  const MDX = page.data.body
-  const hasToc = page.data.toc.length > 0
+  const { body: MDX, toc } = await page.data.load()
+  const hasToc = toc.length > 0
   const actions = <PageActions path={page.path} />
 
   return (
     <DocsPage
-      toc={page.data.toc}
-      // On heading-less pages, keep the rail/popover for the footer links but
-      // hide the built-in "本页目录" title and empty list (not prop-removable).
+      toc={toc}
+      // Keep the edit and feedback links available even on pages without headings.
       tableOfContent={{
         footer: actions,
         ...(hasToc
@@ -62,9 +61,7 @@ export default async function Page(props: PageProps) {
       }}
       tableOfContentPopover={{
         footer: actions,
-        ...(hasToc
-          ? {}
-          : { content: { className: '[&>div:first-child]:hidden' } })
+        list: { hidden: !hasToc }
       }}
     >
       <DocsTitle>{page.data.title}</DocsTitle>

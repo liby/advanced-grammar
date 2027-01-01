@@ -7,11 +7,11 @@
     "start": "next start"
   },
   "dependencies": {
-    "@fumadocs/language": "0.2.21",
-    "fumadocs-core": "16.19.7",
-    "fumadocs-mdx": "15.6.4",
-    "fumadocs-ui": "16.19.7",
-    "next": "16.4.6",
+    "@fumadocs/language": "0.2.23",
+    "fumadocs-core": "17.0.8",
+    "fumadocs-mdx": "16.1.7",
+    "fumadocs-ui": "17.0.8",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -19,13 +19,13 @@
     "@tailwindcss/postcss": "4.3.5",
     "@types/mdx": "2.0.14",
     "@types/node": "26.6.12",
-    "@types/react": "19.3.3",
-    "postcss": "8.5.34",
+    "@types/react": "19.3.4",
+    "postcss": "8.5.35",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "engines": {
     "node": "26.x"
   },
-  "packageManager": "pnpm@11.29.0"
+  "packageManager": "pnpm@12.31.0"
 }

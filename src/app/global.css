@@ -32,8 +32,7 @@
 
 /* Tighten the gap between the sidebar search box and the page list
    (the list viewport ships with p-4 on every side). */
-#nd-sidebar [data-radix-scroll-area-viewport],
-#nd-sidebar-mobile [data-radix-scroll-area-viewport] {
+:is(#nd-sidebar, #nd-sidebar-mobile) [data-id$='-viewport'] {
   padding-top: calc(var(--spacing) * 2);
 }
 

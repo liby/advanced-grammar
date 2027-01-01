@@ -2,6 +2,7 @@ import { i18nProvider } from 'fumadocs-ui/i18n'
 import { RootProvider } from 'fumadocs-ui/provider/next'
 import type { PropsWithChildren } from 'react'
 import { translations } from '@/lib/layout.shared'
+import { Search } from './search'
 import './global.css'
 
 export const metadata = {
@@ -47,7 +48,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
       <body className="flex flex-col min-h-screen">
         <RootProvider
           i18n={i18nProvider(translations)}
-          search={{ options: { type: 'static' } }}
+          search={{ SearchDialog: Search }}
         >
           {children}
         </RootProvider>
